@@ -54,8 +54,8 @@ const normTrip = (t) => ({
 const loadAll = async () => {
   try {
     const [r, t] = await Promise.all([api.get('/records/'), api.get('/trips/')])
-    records.value = r.data
-    allTrips.value = t.data.map(normTrip)
+    records.value = r
+    allTrips.value = t.map(normTrip)
     today.value = dateKey()
     apiError.value = ''
   } catch (e) {
@@ -90,7 +90,7 @@ const submitAdd = async () => {
   if (!amount || saving.value) return
   saving.value = true
   try {
-    const { data } = await api.post('/records/', { type: addType.value, amount })
+    const data = await api.post('/records/', { type: addType.value, amount })
     records.value.unshift(data)
     showAdd.value = false
   } catch (e) {
@@ -114,7 +114,7 @@ const startTrip = async ({ km, photo }) => {
     const fd = new FormData()
     fd.append('start_km', km)
     fd.append('start_photo', await toBlob(photo), 'start.jpg')
-    const { data } = await api.post('/trips/', fd)
+    const data = await api.post('/trips/', fd)
     allTrips.value.unshift(normTrip(data))
   } catch (e) {
     apiError.value = errText(e, "Yo'lni boshlab bo'lmadi")
@@ -128,7 +128,7 @@ const finishTrip = async ({ km, photo }) => {
     const fd = new FormData()
     fd.append('end_km', km)
     fd.append('end_photo', await toBlob(photo), 'end.jpg')
-    const { data } = await api.post(`/trips/${a.id}/finish/`, fd)
+    const data = await api.post(`/trips/${a.id}/finish/`, fd)
     const i = allTrips.value.findIndex((t) => t.id === a.id)
     if (i !== -1) allTrips.value[i] = normTrip(data)
   } catch (e) {
