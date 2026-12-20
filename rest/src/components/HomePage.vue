@@ -9,7 +9,7 @@ import RemindersPage from './RemindersPage.vue'
 import MarketplacePage from './MarketplacePage.vue'
 import { useDriver } from '../composables/useDriver.js'
 import { api } from '../api.js'
-
+import logo from '@/assets/logo.svg'
 const props = defineProps({ username: String })
 const emit = defineEmits(['logout', 'profile-updated'])
 
@@ -313,7 +313,7 @@ const saveGoal = () => {
     >
       <div class="flex flex-col gap-2 md:items-center lg:items-stretch">
         <div class="mb-4 flex items-center gap-2.5 lg:px-2">
-          <img src="/src/assets/logo.svg" alt="rasm" class="h-8 w-8 rounded-lg" />
+            <img :src="logo" alt="rasm" class="h-8 w-8 rounded-lg" />
           <span class="hidden text-sm font-bold lg:inline">HaydovchiHisob</span>
         </div>
 
