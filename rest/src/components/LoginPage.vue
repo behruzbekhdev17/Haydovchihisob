@@ -1,6 +1,7 @@
 <script setup>
 import { ref } from 'vue'
 import { api, setToken } from '../api.js'
+import Logo from './Logo.vue'
 
 const emit = defineEmits(['login'])
 
@@ -48,7 +49,7 @@ const handleLogin = async () => {
     <!-- CHAP TOMON (faqat noutbuk) -->
     <section class="relative z-10 hidden flex-col justify-center px-16 py-12 lg:flex xl:px-24">
       <div class="absolute left-10 top-8 flex items-center gap-3">
-        <img src="http://localhost:8000/static/img/haydovchihisob-icon.svg" alt="rasm" class="h-9 w-9 rounded-xl" />
+        <Logo class="h-8 w-8 rounded-lg" />
         <span class="text-sm font-bold tracking-tight">HaydovchiHisob</span>
       </div>
 
@@ -89,11 +90,7 @@ const handleLogin = async () => {
     >
       <!-- Telefon -->
       <div class="mb-6 flex w-full max-w-sm flex-col items-center text-center md:hidden">
-        <img
-          src="http://localhost:8000/static/img/haydovchihisob-icon.svg"
-          alt="rasm"
-          class="h-16 w-16 rounded-2xl shadow-[0_10px_30px_-5px_rgba(251,191,36,0.5)]"
-        />
+        <Logo class="h-8 w-8 rounded-lg" />
         <h1 class="mt-4 text-xl font-extrabold tracking-tight">HaydovchiHisob</h1>
         <p class="mt-1 text-xs text-slate-400">Kunlik foyda va mashina xarajati</p>
 
@@ -115,7 +112,7 @@ const handleLogin = async () => {
 
       <!-- Planshet -->
       <div class="mb-5 hidden items-center gap-2 md:flex lg:hidden">
-        <img src="http://localhost:8000/static/img/haydovchihisob-icon.svg" alt="rasm" class="h-7 w-7 rounded-lg" />
+       <Logo class="h-8 w-8 rounded-lg" />
         <span class="text-sm font-bold">HaydovchiHisob</span>
       </div>
 
