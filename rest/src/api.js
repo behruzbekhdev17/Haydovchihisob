@@ -73,3 +73,8 @@ api.get = (path) => api(path)
 api.post = (path, body, opts = {}) => api(path, { method: 'POST', body, ...opts })
 api.del = (path, body) => api(path, { method: 'DELETE', body })
 api.patch = (path, body, opts = {}) => api(path, { method: 'PATCH', body, ...opts })
+export const BOT_URL = 'https://t.me/9202519115:AAHGdFvqv3hAn-gTFoYGYy7iaoGSfwAbDJE'
+
+export function errText(e) {
+  return e?.response?.data?.detail || e?.response?.data?.message || e?.message || "Noma'lum xatolik"
+}
